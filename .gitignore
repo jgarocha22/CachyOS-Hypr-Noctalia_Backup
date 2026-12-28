@@ -1,0 +1,68 @@
+# ==========================================
+# Secretos, credenciales y claves (CRÍTICO)
+# ==========================================
+*.key
+*.pem
+*.crt
+*.p12
+*.gpg
+.env
+.env.*
+*token*
+*secret*
+*credentials*
+.git-credentials
+.netrc
+id_rsa*
+id_ed25519*
+known_hosts*
+
+# ==========================================
+# Cachés, logs y temporales de Linux / Wayland
+# ==========================================
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.cache/
+cache/
+logs/
+tmp/
+*.pid
+*.sock
+*.lock
+
+# ==========================================
+# Archivos de estado y sockets de Hyprland
+# ==========================================
+hyprland.log
+hyprlandd.log
+.hyprland/
+# Si copias carpetas completas de ~/.config/hypr o scripts con salidas:
+*.out
+
+# ==========================================
+# Editores y utilidades del sistema
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+node_modules/
+
+# ==========================================
+# Multimedia / assets pesados opcionales
+# (Descomenta si no quieres subir fondos de pantalla pesados a GitHub)
+# ==========================================
+# *.mp4
+# *.mkv
+# *.webm
+# *.gif
+# *.zip
+# *.tar.gz
+
