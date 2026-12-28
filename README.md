@@ -1,26 +1,24 @@
-# CachyOS-Hypr-Noctalia_Backup
-# My CachyOS Hyprland + Noctalia Rice
+# CachyOS Hyprland + Noctalia Rice
 
 ![Desktop Preview](assets/desktop.png)
 
-Configuración personal minimalista y funcional de **Hyprland** sobre **CachyOS**, enfocada en rendimiento, privacidad y flujo de trabajo con teclado.
+Minimalist and functional **Hyprland** configuration on **CachyOS**, focused on performance, privacy, and a keyboard-driven workflow.
 
-## Entorno
+## Environment
 
-| Componente | Detalle |
+| Component | Details |
 | :--- | :--- |
 | **OS** | CachyOS Linux |
 | **Compositor** | Hyprland (`.lua` + `hyprmod`) |
 | **Shell / Bar** | Noctalia |
 | **Terminal / Shell** | Kitty / Fish |
-| **Capturas / Video** | `gpu-screen-recorder` + `losslesscut-bin` |
-| **Navegador** | Brave Origin (KWallet + WebHID) |
+| **Capture / Video** | `gpu-screen-recorder` + `losslesscut-bin` |
+| **Browser** | Brave Origin (KWallet + WebHID) |
 
-## Instalación rápida
+## Quick Install
 
 ```bash
-git clone [https://github.com/jgarocha22/TU-REPO.git](https://github.com/jgarocha22/TU-REPO.git) ~/dotfiles
+git clone [https://github.com/jgarocha22/CachyOS-Hypr-Noctalia_Backup.git](https://github.com/jgarocha22/CachyOS-Hypr-Noctalia_Backup.git) ~/dotfiles
 cd ~/dotfiles
 chmod +x install.sh
 ./install.sh
-
