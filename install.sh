@@ -4,22 +4,31 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.config/dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 
-echo "==> Instalando rice Hyprland + Noctalia desde: $REPO_DIR"
+echo "==> Installing Hyprland + Noctalia rice from: $REPO_DIR"
 
-# 1. Instalar paquetes (opcional)
-read -rp "¿Deseas instalar los paquetes de pkglist-repo.txt y pkglist-aur.txt? [s/N]: " INSTALL_PKGS
-if [[ "${INSTALL_PKGS,,}" == "s" ]]; then
-  if [ -f "$REPO_DIR/pkglist-repo.txt" ]; then
-    echo "==> Instalando paquetes oficiales (pacman)..."
+# 1. Install official repository packages (optional)
+if [ -f "$REPO_DIR/pkglist-repo.txt" ]; then
+  read -rp "Install official repo packages from pkglist-repo.txt? [y/N]: " INSTALL_REPO
+  if [[ "${INSTALL_REPO,,}" == "y" ]]; then
+    echo "==> Installing official packages (pacman)..."
     sudo pacman -S --needed - < "$REPO_DIR/pkglist-repo.txt"
-  fi
-  if [ -f "$REPO_DIR/pkglist-aur.txt" ] && command -v paru >/dev/null 2>&1; then
-    echo "==> Instalando paquetes de AUR (paru)..."
-    paru -S --needed - < "$REPO_DIR/pkglist-aur.txt"
   fi
 fi
 
-# 2. Respaldo y copia de configuraciones
+# 2. Install AUR packages (optional)
+if [ -f "$REPO_DIR/pkglist-aur.txt" ]; then
+  read -rp "Install AUR packages from pkglist-aur.txt? [y/N]: " INSTALL_AUR
+  if [[ "${INSTALL_AUR,,}" == "y" ]]; then
+    if command -v paru >/dev/null 2>&1; then
+      echo "==> Installing AUR packages (paru)..."
+      paru -S --needed - < "$REPO_DIR/pkglist-aur.txt"
+    else
+      echo "==> Warning: 'paru' is not installed. Skipping AUR packages."
+    fi
+  fi
+fi
+
+# 3. Backup and copy dotfiles
 mkdir -p "$BACKUP_DIR"
 
 for dir in hypr hyprmod noctalia; do
@@ -29,21 +38,20 @@ for dir in hypr hyprmod noctalia; do
     fi
     mkdir -p "$HOME/.config/$dir"
     cp -a "$REPO_DIR/$dir/." "$HOME/.config/$dir/"
-    echo "==> Restaurado: ~/.config/$dir"
+    echo "==> Restored: ~/.config/$dir"
   fi
 done
 
-# 3. Reglas udev para periféricos WebHID (opcional)
+# 4. WebHID udev rules (optional)
 if [ -f "$REPO_DIR/system/99-webhid.rules" ]; then
-  read -rp "¿Deseas instalar las reglas udev (WebHID) en /etc/udev/rules.d/? [s/N]: " INSTALL_UDEV
-  if [[ "${INSTALL_UDEV,,}" == "s" ]]; then
+  read -rp "Install udev rules (WebHID) to /etc/udev/rules.d/? [y/N]: " INSTALL_UDEV
+  if [[ "${INSTALL_UDEV,,}" == "y" ]]; then
     sudo cp "$REPO_DIR/system/99-webhid.rules" /etc/udev/rules.d/99-webhid.rules
     sudo udevadm control --reload-rules && sudo udevadm trigger
-    echo "==> Reglas udev aplicadas."
+    echo "==> udev rules applied."
   fi
 fi
 
 echo ""
-echo "Listo. Respaldo previo guardado en: $BACKUP_DIR"
-echo "Cierra sesión y vuelve a entrar en Hyprland (y si Noctalia usa .toml, impórtalo desde su interfaz)."
-
+echo "Done! Previous configs backed up to: $BACKUP_DIR"
+echo "Log out and back into Hyprland (and if Noctalia uses a .toml file, import it from its GUI)."
