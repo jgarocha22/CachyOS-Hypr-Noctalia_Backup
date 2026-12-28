@@ -1,0 +1,6 @@
+antigravity-ide
+fresh-editor-bin
+github-desktop-bin
+hyprmod
+osu-lazer-bin
+visual-studio-code-bin
