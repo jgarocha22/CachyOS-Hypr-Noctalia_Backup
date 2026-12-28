@@ -1,0 +1,313 @@
+[bar.default]
+end = [
+    "media",
+    "tray",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "control-center",
+    "notifications",
+    "session"
+]
+
+    [bar.default.monitor.HDMI-A-1]
+    background_opacity = 0.0
+    capsule = true
+    capsule_opacity = 0.7499999832361937
+    center = [ "clock", "taskbar", "sysmon", "bar_2" ]
+    contact_shadow = true
+    end = [ "media", "tray", "group:g2", "brightness", "battery", "control-center", "group:g1", "widget", "session" ]
+    margin_ends = 0
+    padding = 12
+    shadow = false
+    start = [ "launcher", "wallpaper", "workspaces" ]
+    widget_spacing = 2
+
+        [[bar.default.monitor.HDMI-A-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "network", "bluetooth", "volume" ]
+        opacity = 0.75
+        padding = 6.0
+
+        [[bar.default.monitor.HDMI-A-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "clipboard", "notifications" ]
+        opacity = 0.75
+        padding = 6.0
+
+    [bar.default.monitor.eDP-1]
+    background_opacity = 0.0
+    capsule = true
+    capsule_opacity = 0.7499999832361937
+    center = [ "clock", "taskbar" ]
+    end = [ "media", "tray", "group:g2", "brightness", "battery", "control-center", "group:g1", "widget_2", "session" ]
+    margin_ends = 0
+    padding = 6
+    scale = 0.8500000052154064
+    shadow = false
+    start = [ "launcher", "wallpaper", "workspaces", "bar" ]
+    thickness = 25
+    widget_spacing = 2
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "network", "bluetooth", "volume" ]
+        opacity = 0.75
+        padding = 6.0
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "clipboard", "notifications" ]
+        opacity = 0.75
+        padding = 6.0
+
+[calendar]
+
+[control_center]
+hidden_tabs = [ "weather" ]
+
+    [control_center.calendar]
+    show_events_card = false
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "wallpaper"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 800.0000610351562
+    cy = 672.5000610351562
+    output = "eDP-1"
+    placement_height = 900.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[notification]
+monitors = [ "eDP-1" ]
+
+[osd.kinds]
+media = false
+
+[plugin_settings."noctalia/timer"]
+panel_open_near_click = false
+panel_placement = "floating"
+
+[plugin_settings."piero-93/battery-power-management"]
+color_performance = "on_surface_variant"
+panel_placement = "floating"
+
+[plugins]
+auto_update = "all"
+enabled = [ "piero-93/battery-power-management", "noctalia/timer" ]
+
+[shell]
+avatar_path = "/home/palo/Wallpaper/wallhaven-9oo8k1.jpg"
+date_format = "%A, %d/%m/%y"
+settings_window_translucent = true
+
+    [shell.launcher]
+    compact = true
+
+    [shell.panel]
+    control_center_placement = "floating"
+    wallpaper_placement = "floating"
+
+    [shell.screenshot]
+    annotate = true
+    confirm_region = true
+    directory = "/home/palo/Imágenes/Screenshots"
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Tomorrow"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+[wallpaper]
+directory = "/home/palo/Wallpaper"
+
+    [wallpaper.default]
+    path = "/home/palo/Wallpaper/wallhaven-odq7lm.jpg"
+
+    [wallpaper.last]
+    path = "/home/palo/Wallpaper/wallhaven-odq7lm.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/palo/Wallpaper/wallhaven-odq7lm.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/palo/Wallpaper/wallhaven-odq7lm.jpg"
+
+[weather]
+enabled = false
+
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.bar_2]
+type = "noctalia/timer:bar"
+
+[widget.battery]
+capsule = true
+capsule_opacity = 0.5
+capsule_radius = "auto"
+enabled = false
+hide_when_full = true
+
+    [widget.battery.actions]
+    right = "power-cycle"
+
+[widget.bluetooth]
+capsule = true
+capsule_opacity = 0.75
+
+[widget.brightness]
+enabled = false
+
+[widget.clock]
+capsule = true
+capsule_opacity = 0.75
+format = "{:%d/%m/%Y | %H:%M}"
+
+[widget.control-center]
+enabled = false
+
+[widget.launcher]
+enabled = false
+
+[widget.media]
+enabled = false
+
+[widget.network]
+capsule = true
+capsule_opacity = 0.75
+show_label = false
+show_vpn_label = true
+
+[widget.sysmon]
+enabled = false
+
+[widget.taskbar]
+capsule = true
+capsule_opacity = 0.75
+only_active_workspace = true
+
+[widget.tray]
+capsule = true
+capsule_opacity = 0.75
+
+[widget.wallpaper]
+enabled = false
+
+[widget.widget]
+anchor = true
+capsule_opacity = 0.6
+type = "piero-93/battery-power-management:widget"
+
+[widget.widget_2]
+type = "piero-93/battery-power-management:widget"
