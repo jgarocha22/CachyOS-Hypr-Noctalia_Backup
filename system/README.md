@@ -1,12 +1,12 @@
-#NOTE
+# NOTE
 
-##Brave
+## Brave
 
 For the brave .conf this go to .config alone like
 
 - `.config/` - Inside this go the brave.conf (`brave-flags.conf`, `brave-origin-flags.conf`)
 
-##Webhid
+## Webhid
 
 The 99-webhid.rules go to the specific path
 
