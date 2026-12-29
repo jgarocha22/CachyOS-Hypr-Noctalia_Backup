@@ -37,3 +37,5 @@ chmod +x install.sh
 - If you use the exported Noctalia `.toml` file, import it from the GUI after logging in.
 - Double-check any absolute paths inside your configs if your username changes on a fresh install.
 - For browser-based peripheral configuration (WebHID), make sure `99-webhid.rules` is copied to `/etc/udev/rules.d/` and reloaded.
+- Noctalia stores its active configuration in `~/.local/state/noctalia/settings.toml` (avoid committing the entire state directory, as it contains session and history data).
+
