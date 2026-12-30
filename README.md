@@ -27,15 +27,16 @@ chmod +x install.sh
 ## Repository Structure
 
 - `hypr/` — Core Hyprland configuration (`hyprland.lua`, `hyprland-gui.lua`).
-- `hyprmod/` — Additional modules and tweaks.
-- `noctalia/` — Exported Noctalia configuration (`.toml`).
-- `system/` — `udev` rules and system-level adjustments.
-- `assets/` — Screenshots and preview media.
+- `hyprmod/` — `hyprmod` profiles and active profile configuration.
+- `noctalia/` — Exported Noctalia configuration (`noctalia-config.toml`).
+- `system/` — Package lists (`pkglist-repo.txt`, `pkglist-aur.txt`), `udev` rules (`99-webhid.rules`), Brave flags, and EasyEffects EQ presets (`EQ/`).
+- `wallpaper/` — Wallpapers and profile picture (`pfp/`).
+- `assets/` — Screenshots and preview media *(coming soon)*.
 
 ## Post-Install Notes
 
-- If you use the exported Noctalia `.toml` file, import it from the GUI after logging in.
-- Double-check any absolute paths inside your configs if your username changes on a fresh install.
-- For browser-based peripheral configuration (WebHID), make sure `99-webhid.rules` is copied to `/etc/udev/rules.d/` and reloaded.
-- Noctalia stores its active configuration in `~/.local/state/noctalia/settings.toml` (avoid committing the entire state directory, as it contains session and history data).
+- **Noctalia config:** Noctalia stores its active configuration in `~/.local/state/noctalia/settings.toml` (avoid committing the entire state directory, as it contains session and history data). `install.sh` skips copying this automatically—copy `noctalia/noctalia-config.toml` to `~/.local/state/noctalia/settings.toml` manually if you want to restore it.
+- **Paths:** Double-check any absolute paths inside `noctalia/noctalia-config.toml`.
+- **Peripherals (WebHID):** If you skipped the prompt in `install.sh`, copy `system/99-webhid.rules` to `/etc/udev/rules.d/` and reload `udev` rules so web-based device configurators work in Brave.
+
 
